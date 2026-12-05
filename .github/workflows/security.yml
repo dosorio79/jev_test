@@ -44,6 +44,7 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: '0.13.1'
+          require-checksums: true
           enable-cache: true
       - name: Audit runtime and development dependencies from the lock
         run: |
@@ -64,6 +65,7 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: '0.13.1'
+          require-checksums: true
           enable-cache: true
       - name: Reject medium and high severity findings
         run: uvx --from bandit==1.9.4 bandit -r src/cx_sentiment -ll
